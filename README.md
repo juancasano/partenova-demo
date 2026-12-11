@@ -2,6 +2,8 @@
 
 ParteNova ayuda a autónomos y gremios a preparar un presupuesto, convertirlo en un parte de trabajo y compartir un PDF con las fotos y la firma del cliente. Se puede instalar desde el navegador y tiene una versión para Android.
 
+**[Probar ParteNova en el navegador](https://juancasano.github.io/partenova.html)**. Pulsa **Abrir la aplicación** y luego **Crear cuenta** para probarla sin instalar nada.
+
 La web usa **Angular**, la app Android **Capacitor** y la API **Laravel y MariaDB**. La demo local se ejecuta con **Docker Compose** y usa LocalStack para guardar los documentos con enlaces temporales de descarga.
 
 [Arrancar la demo local](#demo-local) · [Ver las pruebas en GitHub Actions](https://github.com/juancasano/partenova-demo/actions/workflows/ci.yml) · [Compilar para Android](#android) · [Despliegue en AWS](#despliegue-en-aws)
