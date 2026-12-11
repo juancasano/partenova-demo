@@ -43,6 +43,8 @@ La demo usa datos ficticios y cubre el recorrido de un autónomo desde el alta d
 
 ## Arquitectura y decisiones
 
+![Arquitectura de la demo de ParteNova en AWS, con la web y Android conectados a la API Laravel, MariaDB y un bucket privado de S3](docs/arquitectura.png)
+
 - **Angular y Capacitor.** La web usa `/api/v1` bajo el mismo dominio. El perfil Android de desarrollo se conecta por USB con `adb reverse` para los puertos `8080` y `4566`.
 - **Laravel, PHP y MariaDB.** El servidor calcula los importes en céntimos enteros. MariaDB bloquea la secuencia al asignar el número anual y las comprobaciones de propiedad acotan cada cliente, presupuesto y parte a su cuenta.
 - **S3 y DomPDF.** Los archivos se guardan en un bucket privado. La app da enlaces firmados de diez minutos. Las fotos se vuelven a codificar sin EXIF y el PDF incrusta imágenes que el servidor ya ha leído de S3, con la carga remota desactivada.
