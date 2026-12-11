@@ -1,0 +1,102 @@
+name: Comprobaciones de ParteNova
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  CAPACITOR_TELEMETRY: 'false'
+
+jobs:
+  demo:
+    name: Laravel, Angular y demo en Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.12.1'
+      - name: Validar archivos públicos
+        run: node infra/ci/check-public-tree.mjs
+      - name: Iniciar la API y aplicar las migraciones
+        run: |
+          cp .env.example .env
+          key=$(openssl rand -base64 32)
+          sed -i "s|^APP_KEY=.*|APP_KEY=base64:$key|" .env
+          sed -i 's/^ENFORCE_PLAN_LIMITS=false$/ENFORCE_PLAN_LIMITS=true/; s/^DOCUMENT_EMAIL_ENABLED=false$/DOCUMENT_EMAIL_ENABLED=true/' .env
+          docker compose config --quiet
+          docker compose build api localstack
+          docker compose run --rm --no-deps api composer validate --no-check-publish
+          docker compose run --rm --no-deps api composer install --no-interaction --prefer-dist --no-progress
+          docker compose up -d --wait
+          docker compose exec -T api php artisan migrate --no-interaction
+          docker compose exec -T api php artisan migrate:status --pending=1
+          docker compose exec -T api php artisan db:seed --class=DemoSeeder --no-interaction
+          curl --fail --silent --show-error http://localhost:8080/api/v1/health
+      - name: Ejecutar Laravel
+        run: docker compose exec -T api php artisan test --no-ansi
+      - name: Probar y compilar Angular
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm test -- --watch=false
+          npm run build
+      - name: Servir la web compilada
+        run: |
+          docker run --rm --detach --name partepro-ci-web --network partepro_default \
+            --publish 127.0.0.1:4200:80 \
+            --mount "type=bind,source=$PWD/frontend/dist/partenova-frontend/browser,target=/usr/share/nginx/html,readonly" \
+            --mount "type=bind,source=$PWD/infra/ci/web.conf,target=/etc/nginx/conf.d/default.conf,readonly" \
+            nginx:1.27-alpine
+          curl --fail --silent --show-error --retry 6 --retry-all-errors http://localhost:4200/api/v1/health
+      - name: Probar partes firmados, cuotas y correo en Chromium
+        working-directory: infra/ci
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Cerrar el entorno ficticio
+        if: always()
+        run: |
+          if docker container inspect partepro-ci-web >/dev/null 2>&1; then
+            docker stop partepro-ci-web
+          fi
+          if test -f .env; then
+            docker compose down --volumes
+          fi
+
+  android:
+    name: Compilación y prueba unitaria Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CAPACITOR_DEBUG: 'true'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.12.1'
+      - name: Preparar Capacitor
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:mobile-dev
+          npx cap sync android
+      - name: Compilar y registrar las huellas de ambas APK
+        working-directory: frontend
+        run: |
+          docker build -t partepro-android-builder -f android-builder.Dockerfile .
+          docker run --rm --mount "type=bind,source=$PWD,target=/workspace" partepro-android-builder \
+            bash gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
+          sha256sum android/app/build/outputs/apk/debug/app-debug.apk \
+            android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk

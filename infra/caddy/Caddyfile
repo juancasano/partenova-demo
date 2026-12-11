@@ -1,0 +1,15 @@
+{$PARTEPRO_HOST} {
+    encode zstd gzip
+
+    handle /api/* {
+        reverse_proxy nginx:80
+    }
+
+    handle {
+        root * /srv
+        @pwa path /index.html /ngsw.json /ngsw-worker.js /manifest.webmanifest
+        header @pwa Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
+    }
+}

@@ -1,0 +1,251 @@
+<div class="shell-frame">
+  <aside class="shell-sidebar" aria-label="Navegación principal">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+      </span>
+      <span>
+        <strong class="brand-name">ParteNova</strong>
+        <span class="brand-tag">Obra y presupuestos</span>
+      </span>
+    </a>
+
+    <nav class="side-nav">
+      @for (item of navItems; track item.path) {
+        <a
+          class="side-link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: false }"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            @switch (item.icon) {
+              @case ('home') {
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                </svg>
+              }
+              @case ('quote') {
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 3v5h5M9 13h6M9 17h4" />
+                </svg>
+              }
+              @case ('work') {
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
+                  />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              }
+              @case ('clients') {
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="9" cy="8" r="3.5" />
+                  <path d="M3 19.5c0-3 2.7-5 6-5s6 2 6 5" />
+                  <path d="M16.5 11.5a3 3 0 1 0 0-6M21 19.5c0-2.3-1.6-4.1-3.8-4.7" />
+                </svg>
+              }
+              @case ('profile') {
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14" />
+                  <path d="M9 21v-4h6v4M9 9h1m4 0h1M9 13h1m4 0h1" />
+                </svg>
+              }
+            }
+          </span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      @if (authService.currentUser(); as user) {
+        <p class="sidebar-user">
+          <strong>{{ user.name }}</strong>
+          <span>{{ user.email }} · Plan {{ user.plan === 'pro' ? 'Pro' : 'Free' }}</span>
+        </p>
+      }
+      <button type="button" class="btn btn-ghost sidebar-auth" (click)="logout()">
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <div class="shell-body">
+    <header class="shell-header">
+      <a class="brand brand--compact" routerLink="/dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+        </span>
+        <strong class="brand-name">ParteNova</strong>
+      </a>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-ghost btn-sm header-guide"
+          routerLink="/como-se-usa"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
+          Cómo se usa
+        </a>
+        <button type="button" class="header-session" (click)="logout()">Salir</button>
+      </div>
+    </header>
+
+    <main class="shell-main">
+      <div class="shell-container">
+        @if (!network.isOnline()) {
+          <div class="alert alert--warn offline-banner" role="status">
+            Sin conexión a internet. Necesitas cobertura para guardar datos o descargar PDFs.
+          </div>
+        }
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Menú inferior">
+    @for (item of navItems; track item.path) {
+      <a
+        class="bottom-link"
+        [routerLink]="item.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <span class="nav-icon" aria-hidden="true">
+          @switch (item.icon) {
+            @case ('home') {
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+              </svg>
+            }
+            @case ('quote') {
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 17h4" />
+              </svg>
+            }
+            @case ('work') {
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
+                />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="m9 14 2 2 4-4" />
+              </svg>
+            }
+            @case ('clients') {
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M3 19.5c0-3 2.7-5 6-5s6 2 6 5" />
+                <path d="M16.5 11.5a3 3 0 1 0 0-6M21 19.5c0-2.3-1.6-4.1-3.8-4.7" />
+              </svg>
+            }
+            @case ('profile') {
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14" />
+                <path d="M9 21v-4h6v4M9 9h1m4 0h1M9 13h1m4 0h1" />
+              </svg>
+            }
+          }
+        </span>
+        <span class="bottom-label">{{ item.shortLabel }}</span>
+      </a>
+    }
+  </nav>
+</div>

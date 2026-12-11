@@ -1,0 +1,241 @@
+.shell-frame {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-sidebar {
+  display: none;
+}
+
+.shell-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: calc(3.5rem + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 1rem 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-inline-start: auto;
+}
+
+.header-guide {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.header-guide.is-active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.header-session {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-main {
+  flex: 1 1 auto;
+  padding: 1rem 1rem calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+.shell-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.offline-banner {
+  margin-bottom: 0.875rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.125rem;
+  min-height: calc(4rem + env(safe-area-inset-bottom));
+  padding: 0.375rem 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -2px 10px rgba(20, 28, 36, 0.05);
+}
+
+.bottom-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.bottom-link.is-active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.bottom-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .shell-frame {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .shell-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.25rem 1rem;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .side-link:hover {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  .side-link.is-active {
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .sidebar-user {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-user strong {
+    color: var(--ink-primary);
+  }
+
+  .sidebar-auth {
+    width: 100%;
+  }
+
+  .shell-header {
+    padding-inline: 2rem;
+  }
+
+  .shell-header .brand,
+  .header-session,
+  .bottom-nav {
+    display: none;
+  }
+
+  .shell-main {
+    padding: 1.75rem 2rem;
+  }
+}

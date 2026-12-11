@@ -1,0 +1,106 @@
+<article
+  class="guide page-stack"
+  [class.guide--public]="!isAuthenticated()"
+  [attr.role]="isAuthenticated() ? null : 'main'"
+>
+  <header class="guide-intro page-stack">
+    <h1 #title class="page-title" tabindex="-1">Cómo se usa ParteNova</h1>
+    <p>
+      Una clienta te pide cambiar un grifo. Si trabajas por tu cuenta, con ParteNova puedes enviarle
+      un presupuesto antes de ir y entregarle un parte con fotos y su firma al terminar.
+    </p>
+    <nav class="guide-choices" aria-label="Qué quieres hacer">
+      <a class="btn btn-primary" routerLink="/como-se-usa" fragment="presupuesto">
+        Quiero preparar un presupuesto
+      </a>
+      <a class="btn btn-ghost" routerLink="/como-se-usa" fragment="parte">
+        Quiero documentar un trabajo ya realizado
+      </a>
+    </nav>
+  </header>
+
+  <section class="guide-section" aria-labelledby="antes-de-empezar">
+    <h2 id="antes-de-empezar">Antes de empezar</h2>
+    <p>
+      En <strong>Perfil fiscal</strong> puedes personalizar la cabecera de los PDF con los datos de
+      tu negocio y tu logotipo. En <strong>Clientes</strong>, pulsa
+      <strong>+ Nuevo cliente</strong> y <strong>Guardar cliente</strong> para poder asignarle
+      documentos.
+    </p>
+    @if (isAuthenticated()) {
+      <div class="btn-row">
+        <a class="btn btn-ghost" routerLink="/profile">Perfil fiscal</a>
+        <a class="btn btn-ghost" routerLink="/clients">Clientes</a>
+      </div>
+    }
+  </section>
+
+  <section class="guide-section" aria-labelledby="presupuesto">
+    <h2 id="presupuesto" tabindex="-1">Preparar un presupuesto</h2>
+    <ol>
+      <li>En <strong>Inicio</strong>, pulsa <strong>+ Presupuesto</strong> y elige el cliente.</li>
+      <li>
+        Añade los conceptos. Para el cambio de grifo, escribe «Mano de obra», cantidad 2 y precio 30
+        € por hora. Elige el IVA de cada línea y el IRPF si corresponde. Pulsa
+        <strong>Crear presupuesto</strong>.
+      </li>
+      <li>Usa <strong>Generar PDF</strong> para abrir el presupuesto y enviarlo al cliente.</li>
+      <li>
+        Cuando el cliente te dé el visto bueno, pulsa <strong>Pasar a Aceptado</strong>. Aparecerá
+        <strong>Convertir a parte</strong>, que copia el cliente y los conceptos. En el parte
+        abierto puedes
+        <a routerLink="/como-se-usa" fragment="firmar-y-entregar">
+          añadir fotos, firmar y entregar el PDF </a
+        >.
+      </li>
+    </ol>
+    @if (isAuthenticated()) {
+      <a class="btn btn-primary" routerLink="/quotes/new">+ Presupuesto</a>
+    }
+  </section>
+
+  <section class="guide-section" aria-labelledby="parte">
+    <h2 id="parte" tabindex="-1">Documentar un trabajo ya realizado</h2>
+    <ol>
+      <li>
+        En <strong>Inicio</strong>, pulsa <strong>+ Parte</strong>. Elige el cliente y la fecha y
+        describe el trabajo, por ejemplo «Grifo de cocina sustituido y comprobado».
+      </li>
+      <li>
+        Añade materiales o mano de obra si quieres detallarlos y pulsa <strong>Crear parte</strong>.
+        Al guardar se habilitan las fotos y la firma.
+      </li>
+    </ol>
+    @if (isAuthenticated()) {
+      <a class="btn btn-primary" routerLink="/work-orders/new">+ Parte</a>
+    }
+  </section>
+
+  <section class="guide-section" aria-labelledby="firmar-y-entregar">
+    <h2 id="firmar-y-entregar" tabindex="-1">Firmar y entregar el parte</h2>
+    <ol>
+      <li>
+        Añade fotos y clasifícalas como <strong>Antes</strong>, <strong>Durante</strong> o
+        <strong>Después</strong>. Revisa los datos y guarda los cambios.
+      </li>
+      <li>
+        Escribe el nombre y los apellidos del firmante y pídele que dibuje la firma en pantalla. Al
+        pulsar <strong>Firmar y cerrar parte</strong>, el parte queda cerrado y ya no podrás
+        editarlo.
+      </li>
+      <li>
+        Usa <strong>Abrir PDF</strong> para ver o descargar el documento firmado. Si falta, pulsa
+        <strong>Generar PDF firmado</strong>.
+      </li>
+    </ol>
+    <app-pdf-delivery-help />
+  </section>
+
+  <footer>
+    @if (isAuthenticated()) {
+      <a class="btn btn-ghost" routerLink="/dashboard">Volver a Inicio</a>
+    } @else {
+      <a class="btn btn-primary" routerLink="/login">Volver al acceso</a>
+    }
+  </footer>
+</article>

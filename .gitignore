@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.apk
+*.aab
+partepro-images*.tar
+partepro-images*.tar.gz
+*.sql.gz
+.DS_Store
+Thumbs.db
+
+# Documentación interna y resultados de preparación local
+/SCOPE.md
+/entrega-local/
+/backups/
+/.partepro-full-backup.lock
+/infra/ci/node_modules/
+/infra/ci/test-results/
+google-services.json
+
+# Paquete privado de despliegue
+eic-ed25519
+env.sealed

@@ -1,0 +1,2 @@
+*.sh text eol=lf
+frontend/android/gradlew text eol=lf
